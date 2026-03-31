@@ -1,0 +1,12 @@
+# Core
+numpy>=1.24
+
+# Semantic search
+sentence-transformers>=2.2
+
+# Vision LLM (optional — only needed for --vision)
+openai>=1.0
+Pillow>=10.0
+
+# Progress bars
+tqdm>=4.60

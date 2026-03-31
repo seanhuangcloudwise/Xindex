@@ -1,0 +1,44 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "noop",
+			"type": "shell",
+			"command": "echo"
+		},
+		{
+			"label": "check",
+			"type": "shell",
+			"command": "pwd"
+		},
+		{
+			"label": "noop2",
+			"type": "shell",
+			"command": "true"
+		},
+		{
+			"label": "mist",
+			"type": "shell",
+			"command": "echo fix"
+		},
+		{
+			"label": "stop",
+			"type": "shell",
+			"command": "echo ignore"
+		},
+		{
+			"label": "final-noop",
+			"type": "shell",
+			"command": "echo"
+		},
+		{
+			"label": "xindex-stats",
+			"type": "shell",
+			"command": ".venv/bin/python",
+			"args": [
+				"-c",
+				"import json; from pathlib import Path; index=json.loads(Path('.xindex/ppt_index.json').read_text(encoding='utf-8')); docs=index.get('docs',[]); manifest=index.get('manifest',{}); by_file={};\nfor d in docs:\n fp=d['file_path']; item=by_file.setdefault(fp, {'slides':0,'visual':0,'titles':0,'body':0,'notes':0}); item['slides']+=1; item['visual']+=1 if d.get('visual_summary') else 0; item['titles']+=1 if d.get('title') else 0; item['body']+=1 if d.get('body') else 0; item['notes']+=1 if d.get('notes') else 0;\nprint('FILES', len(manifest)); print('SLIDES', len(docs)); print('VISUAL_SLIDES', sum(1 for d in docs if d.get('visual_summary'))); print('NON_VISUAL_SLIDES', sum(1 for d in docs if not d.get('visual_summary'))); print('INDEX_VERSION', index.get('version')); print('DOC_FREQ_TERMS', len(index.get('doc_freq', {})));\nfor fp, stat in sorted(by_file.items()): print('FILESTAT', fp, stat['slides'], stat['visual'], stat['titles'], stat['body'], stat['notes'])"
+			]
+		}
+	]
+}
